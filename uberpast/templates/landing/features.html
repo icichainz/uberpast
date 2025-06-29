@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+
+{% block title %}Features - UberPast Collaborative Pastebin{% endblock %}
+{% block description %}Discover UberPast's powerful features: real-time collaboration, syntax highlighting, team workspaces, version history, and enterprise security.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary-50 to-indigo-100 py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            Powerful Features for Modern Teams
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Everything you need for collaborative code sharing, built with developers in mind.
+        </p>
+    </div>
+</section>
+
+<!-- Real-time Collaboration -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Real-time Collaboration</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Work together seamlessly with Google Docs-style real-time editing. See cursors, 
+                    edits, and comments from your teammates instantly.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Live cursor tracking and user presence</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Instant synchronization across all devices</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Conflict-free collaborative editing</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Inline comments and discussions</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 shadow-xl">
+                <div class="bg-gray-800 px-4 py-2 rounded-t-lg flex items-center justify-between">
+                    <span class="text-white font-mono text-sm">team_utils.py</span>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                        <span class="text-green-400 text-xs">3 online</span>
+                    </div>
+                </div>
+                <div class="bg-gray-900 p-4 font-mono text-sm">
+                    <div class="text-green-400">
+                        <span class="text-blue-400">def</span> <span class="text-yellow-400">process_team_data</span>(data):
+                    </div>
+                    <div class="text-gray-300 ml-4">
+                        <span class="text-orange-400"># Sarah is editing this...</span>
+                        <div class="w-2 h-4 bg-blue-500 inline-block ml-1 animate-pulse"></div>
+                    </div>
+                    <div class="text-gray-300 ml-4">
+                        <span class="text-blue-400">return</span> validated_data
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Syntax Highlighting -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="lg:order-2">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Advanced Syntax Highlighting</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Support for 100+ programming languages with intelligent syntax highlighting, 
+                    automatic language detection, and beautiful themes.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-semibold text-gray-900 mb-2">Languages</h4>
+                        <p class="text-sm text-gray-600">Python, JavaScript, Go, Rust, TypeScript, Java, C++, and 90+ more</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-semibold text-gray-900 mb-2">Themes</h4>
+                        <p class="text-sm text-gray-600">Dark, Light, VS Code, GitHub, and custom themes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:order-1">
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl">
+                    <div class="bg-gray-800 px-4 py-2 flex items-center justify-between">
+                        <span class="text-white text-sm">example.js</span>
+                        <select class="bg-gray-700 text-white text-xs px-2 py-1 rounded">
+                            <option>JavaScript</option>
+                        </select>
+                    </div>
+                    <div class="p-4 font-mono text-sm">
+                        <div><span class="text-purple-400">const</span> <span class="text-blue-400">fetchData</span> = <span class="text-yellow-400">async</span> (<span class="text-orange-400">url</span>) => {</div>
+                        <div class="ml-4"><span class="text-purple-400">try</span> {</div>
+                        <div class="ml-8"><span class="text-purple-400">const</span> <span class="text-blue-400">response</span> = <span class="text-purple-400">await</span> <span class="text-green-400">fetch</span>(<span class="text-orange-400">url</span>);</div>
+                        <div class="ml-8"><span class="text-purple-400">return</span> <span class="text-purple-400">await</span> <span class="text-blue-400">response</span>.<span class="text-green-400">json</span>();</div>
+                        <div class="ml-4">} <span class="text-purple-400">catch</span> (<span class="text-orange-400">error</span>) {</div>
+                        <div class="ml-8"><span class="text-blue-400">console</span>.<span class="text-green-400">error</span>(<span class="text-red-400">'Error:'</span>, <span class="text-orange-400">error</span>);</div>
+                        <div class="ml-4">}</div>
+                        <div>};</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Workspaces -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Team Workspaces & Permissions</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Organize your team's pastes with powerful workspace management and granular permissions.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Workspaces</h3>
+                <p class="text-gray-600">Create dedicated spaces for different projects, teams, or clients.</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Role-based Access</h3>
+                <p class="text-gray-600">Owner, Admin, Member, and Viewer roles with granular permissions.</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Team Invitations</h3>
+                <p class="text-gray-600">Invite team members via email with customizable access levels.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Security & Privacy -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Enterprise-Grade Security</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Your code and data are protected with the highest security standards.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Encryption at Rest</h3>
+                <p class="text-sm text-gray-600">All pastes encrypted with AES-256</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">HTTPS Only</h3>
+                <p class="text-sm text-gray-600">TLS 1.3 for all connections</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 12H9v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-6.586c0-.526.209-1.031.586-1.414l7.71-7.71A2 2 0 0112.828 6H16a6 6 0 016 6z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Access Controls</h3>
+                <p class="text-sm text-gray-600">Password protection & IP restrictions</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Auto Expiration</h3>
+                <p class="text-sm text-gray-600">Configurable paste lifetimes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API & Integrations -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Full API Access</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Integrate UberPast into your existing workflow with our comprehensive REST API 
+                    and webhook system.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">RESTful API for all operations</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Webhook notifications</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">CLI tools and SDKs</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">Slack & Discord integrations</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 shadow-xl">
+                <div class="text-green-400 font-mono text-sm">
+                    <div class="text-gray-400"># Create a new paste</div>
+                    <div><span class="text-blue-400">curl</span> -X POST \</div>
+                    <div class="ml-4">-H <span class="text-yellow-400">"Authorization: Bearer $API_KEY"</span> \</div>
+                    <div class="ml-4">-H <span class="text-yellow-400">"Content-Type: application/json"</span> \</div>
+                    <div class="ml-4">-d <span class="text-yellow-400">'{"title": "My Code", "content": "..."}'</span> \</div>
+                    <div class="ml-4"><span class="text-yellow-400">https://api.uberpast.com/v1/pastes</span></div>
+                    <div class="mt-4 text-gray-400"># Response</div>
+                    <div class="text-green-400">{</div>
+                    <div class="ml-2"><span class="text-blue-400">"id"</span>: <span class="text-yellow-400">"abc123"</span>,</div>
+                    <div class="ml-2"><span class="text-blue-400">"url"</span>: <span class="text-yellow-400">"https://uberpast.com/abc123"</span></div>
+                    <div>}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-primary-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-6">
+            Ready to Experience These Features?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+            Start your free trial today and see how UberPast can transform your team's workflow.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="#" class="bg-white hover:bg-gray-100 text-primary-600 px-8 py-4 rounded-lg text-lg font-medium transition-colors">
+                Start Free Trial
+            </a>
+            <a href="{% url 'pricing' %}" class="text-primary-100 hover:text-white px-8 py-4 rounded-lg text-lg font-medium border border-primary-400 hover:border-primary-300 transition-colors">
+                View Pricing
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,5 +1,5 @@
 """
-URL configuration for mysite project.
+URL configuration for UberPast project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/5.0/topics/http/urls/
@@ -16,7 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.HomeView.as_view(), name='home'),
+    path('about/', views.about_view, name='about'),
+    path('features/', views.features_view, name='features'),
+    path('pricing/', views.pricing_view, name='pricing'),
 ]

@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing - UberPast Collaborative Pastebin{% endblock %}
+{% block description %}Simple, transparent pricing for UberPast. Free plan available. Pro and Team plans with advanced features and collaboration tools.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary-50 to-indigo-100 py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            Simple, Transparent Pricing
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Choose the plan that fits your needs. All plans include our core collaboration features.
+        </p>
+    </div>
+</section>
+
+<!-- Pricing Plans -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {% for tier in pricing_tiers %}
+            <div class="bg-white border-2 {% if tier.popular %}border-primary-500 shadow-xl{% else %}border-gray-200{% endif %} rounded-xl p-8 relative">
+                {% if tier.popular %}
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span class="bg-primary-500 text-white px-4 py-1 rounded-full text-sm font-medium">Most Popular</span>
+                </div>
+                {% endif %}
+                
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ tier.name }}</h3>
+                    <div class="flex items-baseline justify-center mb-4">
+                        <span class="text-5xl font-bold text-gray-900">{{ tier.price }}</span>
+                        <span class="text-gray-500 ml-1">/{{ tier.period }}</span>
+                    </div>
+                    {% if tier.name == 'Pro' or tier.name == 'Team' %}
+                    <p class="text-sm text-gray-500">14-day free trial</p>
+                    {% endif %}
+                </div>
+                
+                <ul class="space-y-4 mb-8">
+                    {% for feature in tier.features %}
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600">{{ feature }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                
+                <a href="#" class="block w-full text-center {% if tier.popular %}bg-primary-600 hover:bg-primary-700 text-white{% else %}bg-gray-100 hover:bg-gray-200 text-gray-900{% endif %} px-6 py-3 rounded-lg font-medium transition-colors">
+                    {{ tier.cta }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Feature Comparison -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Detailed Feature Comparison</h2>
+            <p class="text-lg text-gray-600">See exactly what's included in each plan.</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Features</th>
+                            <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Free</th>
+                            <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Pro</th>
+                            <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Team</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-900">Public pastes</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">10</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">Unlimited</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">Unlimited</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-900">Private pastes</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">-</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">Unlimited</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-900">Syntax highlighting</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-900">Password protection</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-900">Real-time collaboration</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-900">Team workspaces</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-900">API access</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-900">Priority support</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-600">Community</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+        </div>
+        
+        <div class="space-y-8" x-data="{ openFaq: null }">
+            <div class="border border-gray-200 rounded-lg">
+                <button @click="openFaq = openFaq === 1 ? null : 1" 
+                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50">
+                    <span class="font-semibold text-gray-900">How does the free trial work?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 1 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 1" x-cloak class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        Pro and Team plans include a 14-day free trial. No credit card required to start. 
+                        You can cancel anytime during the trial period without being charged.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg">
+                <button @click="openFaq = openFaq === 2 ? null : 2" 
+                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50">
+                    <span class="font-semibold text-gray-900">Can I upgrade or downgrade my plan?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 2 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 2" x-cloak class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        Yes, you can upgrade or downgrade your plan at any time. Changes are prorated 
+                        and take effect immediately. Your data and settings remain intact.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg">
+                <button @click="openFaq = openFaq === 3 ? null : 3" 
+                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50">
+                    <span class="font-semibold text-gray-900">What payment methods do you accept?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 3 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 3" x-cloak class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        We accept all major credit cards (Visa, MasterCard, American Express) and PayPal. 
+                        Enterprise customers can also pay by invoice.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg">
+                <button @click="openFaq = openFaq === 4 ? null : 4" 
+                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50">
+                    <span class="font-semibold text-gray-900">Is my data secure?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 4 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 4" x-cloak class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        Absolutely. All data is encrypted at rest with AES-256 encryption. We use HTTPS 
+                        for all connections and follow industry-standard security practices. We're also 
+                        GDPR compliant and can provide data processing agreements for enterprise customers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enterprise CTA -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">Need a Custom Enterprise Solution?</h2>
+        <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            For large teams or enterprise requirements, we offer custom plans with advanced security, 
+            SSO integration, and dedicated support.
+        </p>
+        <a href="#" class="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg text-lg font-medium transition-colors">
+            Contact Sales
+        </a>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-20 bg-primary-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-6">
+            Ready to Get Started?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+            Join thousands of developers who trust UberPast for secure, collaborative code sharing.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="#" class="bg-white hover:bg-gray-100 text-primary-600 px-8 py-4 rounded-lg text-lg font-medium transition-colors">
+                Start Your Free Trial
+            </a>
+            <a href="{% url 'features' %}" class="text-primary-100 hover:text-white px-8 py-4 rounded-lg text-lg font-medium border border-primary-400 hover:border-primary-300 transition-colors">
+                View Features
+            </a>
+        </div>
+        
+        <p class="text-primary-200 text-sm mt-6">
+            No credit card required • 14-day free trial • Cancel anytime
+        </p>
+    </div>
+</section>
+{% endblock %}

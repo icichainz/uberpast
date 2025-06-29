@@ -1,1 +1,0 @@
-- Add django channels and the embbedded scheduler
