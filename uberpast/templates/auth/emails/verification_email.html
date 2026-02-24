@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your UberPast Account</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f8fafc; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .card { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .logo { font-size: 28px; font-weight: bold; background: linear-gradient(135deg, #ec4899, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .button { display: inline-block; background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 20px 0; }
+        .button:hover { opacity: 0.9; }
+        .footer { text-align: center; margin-top: 30px; font-size: 14px; color: #666; }
+        .link { color: #ec4899; text-decoration: none; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">UberPast</div>
+                <h1>Verify Your Email Address</h1>
+            </div>
+            
+            <p>Hi {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.email }}{% endif %},</p>
+            
+            <p>Welcome to UberPast! To complete your account setup and start collaborating with your team, please verify your email address by clicking the button below:</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="{{ verification_url }}" class="button">Verify Email Address</a>
+            </div>
+            
+            <p>If the button doesn't work, you can copy and paste this link into your browser:</p>
+            <p><a href="{{ verification_url }}" class="link">{{ verification_url }}</a></p>
+            
+            <p><strong>This verification link will expire in 24 hours.</strong></p>
+            
+            <p>If you didn't create an account with UberPast, you can safely ignore this email.</p>
+            
+            <p>
+                Best regards,<br>
+                The UberPast Team
+            </p>
+            
+            <div class="footer">
+                <p>© 2024 UberPast. All rights reserved.</p>
+                <p>This email was sent because you signed up for a UberPast account.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

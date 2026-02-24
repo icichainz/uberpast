@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - UberPast{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Section -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden mb-6">
+            <div class="px-6 py-4 bg-gradient-to-r from-primary-600 to-purple-600 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                            {% if paste.language == 'python' %}🐍
+                            {% elif paste.language == 'javascript' %}🟨
+                            {% elif paste.language == 'html' %}🌐
+                            {% elif paste.language == 'css' %}🎨
+                            {% elif paste.language == 'json' %}📋
+                            {% elif paste.language == 'sql' %}🗃️
+                            {% elif paste.language == 'bash' %}⚡
+                            {% else %}📄{% endif %}
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold">
+                                {% if paste.title %}{{ paste.title }}{% else %}Paste {{ paste.slug }}{% endif %}
+                            </h1>
+                            <div class="flex items-center space-x-4 text-sm text-purple-100 mt-1">
+                                <span>by {{ paste.display_author }}</span>
+                                <span>•</span>
+                                <span>{{ paste.created_at|date:"M d, Y" }}</span>
+                                <span>•</span>
+                                <span class="capitalize">{{ paste.get_language_display|default:paste.language }}</span>
+                                {% if paste.expires_at %}
+                                    <span>•</span>
+                                    <span class="flex items-center">
+                                        ⏰ {{ paste.time_until_expiration }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paste Stats -->
+                    <div class="flex items-center space-x-6 text-sm">
+                        <div class="text-center">
+                            <div class="font-bold text-lg">{{ paste.view_count }}</div>
+                            <div class="text-purple-100">views</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-bold text-lg">{{ paste.line_count }}</div>
+                            <div class="text-purple-100">lines</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-bold text-lg">{{ paste.size_formatted }}</div>
+                            <div class="text-purple-100">size</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <!-- Edit Button -->
+                        {% if can_edit %}
+                        <a href="{% url 'pastes:edit' paste.slug %}" 
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                            Edit
+                        </a>
+                        {% endif %}
+                        
+                        <!-- Fork Button -->
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'pastes:fork' paste.slug %}" 
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                            </svg>
+                            Fork
+                        </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <!-- Raw Button -->
+                        <a href="{% url 'pastes:raw' paste.slug %}" 
+                           target="_blank"
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                            Raw
+                        </a>
+                        
+                        <!-- Download Button -->
+                        <a href="{% url 'pastes:download' paste.slug %}" 
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Download
+                        </a>
+                        
+                        <!-- Copy URL Button -->
+                        <button onclick="copyToClipboard(window.location.href)" 
+                                class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            Copy URL
+                        </button>
+                        
+                        <!-- Delete Button -->
+                        {% if can_edit %}
+                        <a href="{% url 'pastes:delete' paste.slug %}" 
+                           class="inline-flex items-center px-4 py-2 border border-red-300 rounded-lg text-sm font-medium text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            Delete
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+            <!-- Content Header -->
+            <div class="flex items-center justify-between px-6 py-3 bg-gray-50 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-700">{{ paste.language|title }} Code</span>
+                    <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded-full">{{ paste.line_count }} lines</span>
+                </div>
+                <button onclick="copyContent()" 
+                        class="inline-flex items-center px-3 py-1 border border-gray-300 rounded text-xs font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Copy
+                </button>
+            </div>
+            
+            <!-- Paste Content -->
+            <div class="relative">
+                <pre class="p-6 bg-gray-900 text-green-400 font-mono text-sm leading-relaxed overflow-x-auto" id="paste-content"><code>{{ paste.content }}</code></pre>
+                
+                <!-- Copy Success Message -->
+                <div id="copy-success" class="hidden absolute top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-10">
+                    ✅ Copied to clipboard!
+                </div>
+            </div>
+        </div>
+
+        <!-- Metadata Section -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Paste Info -->
+            <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 Paste Information</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Created:</span>
+                        <span class="font-medium">{{ paste.created_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    {% if paste.updated_at != paste.created_at %}
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Updated:</span>
+                        <span class="font-medium">{{ paste.updated_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Visibility:</span>
+                        <span class="font-medium capitalize">
+                            {% if paste.visibility == 'public' %}🌍 Public
+                            {% elif paste.visibility == 'unlisted' %}🔗 Unlisted
+                            {% elif paste.visibility == 'private' %}🔒 Private
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% if paste.expires_at %}
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Expires:</span>
+                        <span class="font-medium">{{ paste.expires_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    {% endif %}
+                    {% if paste.is_password_protected %}
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Protected:</span>
+                        <span class="font-medium text-yellow-600">🔐 Password Protected</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Statistics</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Views:</span>
+                        <span class="font-medium">{{ paste.view_count }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Lines:</span>
+                        <span class="font-medium">{{ paste.line_count }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Characters:</span>
+                        <span class="font-medium">{{ paste.char_count }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Size:</span>
+                        <span class="font-medium">{{ paste.size_formatted }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">⚡ Quick Actions</h3>
+                <div class="space-y-3">
+                    <a href="{% url 'pastes:create' %}" 
+                       class="block w-full text-center px-4 py-2 bg-gradient-to-r from-primary-600 to-pink-600 hover:from-primary-700 hover:to-pink-700 text-white rounded-lg text-sm font-medium transition-all duration-300 transform hover:scale-105">
+                        Create New Paste
+                    </a>
+                    <a href="{% url 'pastes:list' %}" 
+                       class="block w-full text-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        Browse Public Pastes
+                    </a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'pastes:my_pastes' %}" 
+                       class="block w-full text-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        My Pastes
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Copy content to clipboard
+function copyContent() {
+    const content = document.getElementById('paste-content').textContent;
+    navigator.clipboard.writeText(content).then(function() {
+        showCopySuccess();
+    }).catch(function(err) {
+        console.error('Failed to copy: ', err);
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = content;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showCopySuccess();
+    });
+}
+
+// Copy URL to clipboard
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        showCopySuccess('URL copied to clipboard!');
+    }).catch(function(err) {
+        console.error('Failed to copy: ', err);
+    });
+}
+
+// Show copy success message
+function showCopySuccess(message = 'Copied to clipboard!') {
+    const successEl = document.getElementById('copy-success');
+    successEl.textContent = '✅ ' + message;
+    successEl.classList.remove('hidden');
+    setTimeout(() => {
+        successEl.classList.add('hidden');
+    }, 2000);
+}
+
+// Add line numbers
+document.addEventListener('DOMContentLoaded', function() {
+    const codeElement = document.querySelector('#paste-content code');
+    if (codeElement) {
+        const lines = codeElement.textContent.split('\n');
+        if (lines.length > 1) {
+            const numberedLines = lines.map((line, index) => {
+                const lineNumber = String(index + 1).padStart(3, ' ');
+                return `<span class="text-gray-500 select-none mr-4">${lineNumber}</span>${line}`;
+            }).join('\n');
+            codeElement.innerHTML = numberedLines;
+        }
+    }
+});
+</script>
+{% endblock %}

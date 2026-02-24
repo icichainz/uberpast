@@ -26,14 +26,25 @@
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 transition-all duration-1000 delay-400"
                  :class="loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
-                <a href="#" class="group bg-gradient-to-r from-yellow-400 to-pink-500 hover:from-yellow-500 hover:to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
-                    <span class="flex items-center">
-                        Start Free Trial
-                        <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                        </svg>
-                    </span>
-                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'pastes:create' %}" class="group bg-gradient-to-r from-yellow-400 to-pink-500 hover:from-yellow-500 hover:to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                        <span class="flex items-center">
+                            Create Paste
+                            <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </span>
+                    </a>
+                {% else %}
+                    <a href="{% url 'auth:register' %}" class="group bg-gradient-to-r from-yellow-400 to-pink-500 hover:from-yellow-500 hover:to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                        <span class="flex items-center">
+                            Start Free Trial
+                            <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </a>
+                {% endif %}
                 <button class="group text-white hover:text-yellow-300 px-8 py-4 rounded-lg text-lg font-medium border-2 border-white/30 hover:border-yellow-300 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm bg-white/10"
                         @click="$refs.demo.scrollIntoView({ behavior: 'smooth' })">
                     <span class="flex items-center">
@@ -317,14 +328,25 @@
             </p>
             
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-                <a href="#" class="group bg-white hover:bg-gray-100 text-primary-600 px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-2xl">
-                    <span class="flex items-center">
-                        🎯 Start Your Free Trial
-                        <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                        </svg>
-                    </span>
-                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'pastes:create' %}" class="group bg-white hover:bg-gray-100 text-primary-600 px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                        <span class="flex items-center">
+                            🚀 Create Your First Paste
+                            <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </span>
+                    </a>
+                {% else %}
+                    <a href="{% url 'auth:register' %}" class="group bg-white hover:bg-gray-100 text-primary-600 px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                        <span class="flex items-center">
+                            🎯 Start Your Free Trial
+                            <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </a>
+                {% endif %}
                 <a href="{% url 'features' %}" class="group text-white hover:text-yellow-200 px-8 py-4 rounded-xl text-lg font-bold border-2 border-white/40 hover:border-yellow-200 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm bg-white/10">
                     <span class="flex items-center">
                         ✨ Learn More

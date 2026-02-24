@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - UberPast{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-red-50 py-8">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Delete Confirmation -->
+        <div class="bg-white rounded-2xl shadow-xl border border-red-200 overflow-hidden">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-4">
+                        🗑️
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Delete Paste</h1>
+                        <p class="text-red-100">This action cannot be undone</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+                <!-- Warning -->
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-red-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <div>
+                            <h3 class="text-lg font-semibold text-red-900 mb-2">Are you sure you want to delete this paste?</h3>
+                            <p class="text-red-800">
+                                This will permanently delete the paste and all associated data. This action cannot be undone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paste Info -->
+                <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-900 mb-3">Paste Details:</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Title:</span>
+                            <span class="font-medium">
+                                {% if paste.title %}{{ paste.title }}{% else %}Untitled{% endif %}
+                            </span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Language:</span>
+                            <span class="font-medium capitalize">{{ paste.language }}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Created:</span>
+                            <span class="font-medium">{{ paste.created_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Views:</span>
+                            <span class="font-medium">{{ paste.view_count }}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Size:</span>
+                            <span class="font-medium">{{ paste.size_formatted }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-gray-900 mb-3">Content Preview:</h4>
+                    <div class="bg-gray-900 rounded-lg p-4 max-h-40 overflow-hidden">
+                        <pre class="text-green-400 font-mono text-sm"><code>{{ paste.content|truncatechars:300 }}</code></pre>
+                        {% if paste.content|length > 300 %}
+                        <div class="text-gray-500 text-xs mt-2">... (content truncated)</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <form method="post" class="flex items-center justify-between">
+                    {% csrf_token %}
+                    <a href="{% url 'pastes:detail' paste.slug %}" 
+                       class="inline-flex items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                        Cancel
+                    </a>
+                    
+                    <button type="submit" 
+                            class="inline-flex items-center px-6 py-3 border border-transparent rounded-lg text-sm font-medium text-white bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        Delete Paste Permanently
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
